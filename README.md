@@ -23,6 +23,7 @@ Section 3 (group system) lives in the team's shared record, not here.
 **Related repositories (existing, observed):**
 - [`pb392/is373_ci_cd`](https://github.com/pb392/is373_ci_cd): containerized site with tested QA → production promotion on my DigitalOcean droplet (graded; its demo containers were retired 2026-11-19 so xenoshin.com could host the portfolio; recorded evidence stays in that repo).
 - [`pb392/xenoshin-site`](https://github.com/pb392/xenoshin-site): code for the hosted portfolio and RAG app, released as **v1.0.0**.
+- [`yungjorge/is373-marketforge-ai`](https://github.com/yungjorge/is373-marketforge-ai): the **team project** (MarketForge AI, with Jorge Sanchez). The repository is **private**; graders and reviewers can ask Jorge (`yungjorge`) or me for access. My contribution there: PRs #14 (product fixtures), #15 (evaluation cases and runner), #16 (QA walkthrough), my results comment on issue #12, and my review of #17. Summary: [team case study](https://xenoshin.com/projects/group.html). Team work itself is assessed in the group review.
 - [`pb392/my-app-studio`](https://github.com/pb392/my-app-studio): FastAPI app with accounts and server-enforced member/admin roles (APP-001–003).
 
 ---
