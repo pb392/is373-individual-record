@@ -1,6 +1,6 @@
 # IS373 Individual Record — Peter Balasis
 
-**Review 3 · Checked Release** · due Dec 3, 2026, 1 p.m. ET (Review 1 · Plan and Review 2 · Build are preserved below)  
+**Final · Reader review** (2026-12-10: §1.8 and §2.11) · Review 3 · Checked Release, Review 2 · Build and Review 1 · Plan are preserved below  
 **Live:** portfolio [xenoshin.com](https://xenoshin.com) · RAG app [rag.xenoshin.com](https://rag.xenoshin.com) · code [pb392/xenoshin-site](https://github.com/pb392/xenoshin-site) · release **v1.0.0** = commit [`0a40390`](https://github.com/pb392/xenoshin-site/commit/0a40390) (app evaluated at [`753f691`](https://github.com/pb392/xenoshin-site/commit/753f691); the release commit only adds the results to the portfolio page)  
 Section 3 (group system) lives in the team's shared record, not here.
 
@@ -19,6 +19,7 @@ Section 3 (group system) lives in the team's shared record, not here.
 | Peer review | [Workshop notes](#workshop-notes-peer-review) | [Workshop notes](#workshop-notes-peer-review) |
 | **Build (Review 2)** | [Hosted portfolio + finding that shaped it](#16-build-hosted-portfolio-foundation-review-2) · **observed hosted** | [Hosted app, import record, trace, checks](#29-build-hosted-import--retrieval--cited-chat-review-2) · **observed hosted + CI** |
 | **Checked Release (Review 3)** | [Case studies, links, keyboard and phone checks](#17-checked-release-portfolio-review-3) · **observed hosted + CI** | [Version, setup, persistence, repeat import, permissions, evaluation](#210-checked-release-rag-app-review-3) · **observed hosted + CI** |
+| **Reader review (final)** | [Reader test, both case studies](#18-reader-review-portfolio-final) · **observed hosted** | [Reader questions, fix, retry](#211-reader-review-rag-app-final) · **observed hosted + CI** |
 
 **Related repositories (existing, observed):**
 - [`pb392/is373_ci_cd`](https://github.com/pb392/is373_ci_cd): containerized site with tested QA → production promotion on my DigitalOcean droplet (graded; its demo containers were retired 2026-11-19 so xenoshin.com could host the portfolio; recorded evidence stays in that repo).
@@ -112,6 +113,25 @@ Section 3 (group system) lives in the team's shared record, not here.
 **Changed:** added contact links (email, LinkedIn); rewrote the RAG case study around dated results; added automated keyboard, phone-width and link checks to CI and to the hosted check.  
 **Checked:** 2026-11-23: CI and hosted checks above; my own laptop and phone walkthrough.  
 **Next:** a C++ project (the gap from §1.3) as the next portfolio entry; the group case study once that work exists; a real recruiter-style reader test (can they tell the target role in 10 seconds?).
+
+### 1.8 Reader review: portfolio (final)
+**Site:** [xenoshin.com](https://xenoshin.com) · **review:** [issue #2](https://github.com/pb392/is373-individual-record/issues/2), 2026-12-10 · **status: observed hosted**
+
+**Who read it:** I filled in the reader-review form ([template](.github/ISSUE_TEMPLATE/reader-review.md)) myself after going through the site on 2026-12-10. Separately, Jorge Sanchez went through the redesigned site and told me it "looks clean" and was not confusing (told to me in person; not written on GitHub). A self-review is not an independent reader test, so this is labeled as mine.
+
+| Reader task | What the reader found | Matches what I intended? |
+|---|---|---|
+| Name my target role | "Game development, either in the industry or as a personal interest" | Partly. My [target role](#13-target-role-and-reader) is a tools programmer intern at a game studio. The home page says "I build the tools and systems behind games", but "tools programmer intern" isn't stated in words, so the role reads as general game development |
+| Find one skill and the work that proves it | Pointed to the [Team Stellar case study](https://xenoshin.com/projects/stellar.html) | Yes: the objective database, puzzles, dialogue and tutorial systems, with commit IDs |
+| Find my contribution in team work | "Both case studies had a specific spot showing what my role was" | Yes: [Team Stellar](https://xenoshin.com/projects/stellar.html) and [MarketForge AI](https://xenoshin.com/projects/group.html) each have a "What I did" table |
+| Anything confusing | Nothing | — |
+
+**Both case studies finished:** [Elestrals Meta Assistant](https://xenoshin.com/projects/elestrals-rag.html) (now with the reader-review fix, §2.11) and the team case studies [MarketForge AI](https://xenoshin.com/projects/group.html) (updated 2026-12-10: #17 merged, hosted release) and [Team Stellar](https://xenoshin.com/projects/stellar.html).
+
+**Redesign (2026-12-08, after earlier feedback that it looked like a plain generated page):** synthwave colours, Tektur headings to match the RAG app, a horizontal project row, one page per project with "Choose another project" and "Back to home", 16-bit pixel art per project, short link labels. A stale-stylesheet bug (it looked right in one browser but old in mine) was fixed in [`b8d5db1`](https://github.com/pb392/xenoshin-site/commit/b8d5db1).
+
+**Checked:** 2026-12-10 hosted check ([run 2026-12-10T1639Z](https://github.com/pb392/xenoshin-site/tree/main/rag/eval/hosted/2026-12-10T1639Z)): [28 links, 0 broken](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1639Z/links.md); [all 7 portfolio pages pass](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1639Z/ui.md) the keyboard and phone-width checks. CI runs the same checks on every change.  
+**Next:** state "tools programmer intern" in the home-page headline, so a reader names the exact role; a test by someone who hasn't seen the site; the C++ project.
 
 ---
 
@@ -325,6 +345,37 @@ All **planned**; no pass results claimed.
 **Checked:** 2026-11-23: hosted run 19:59Z 17/17; CI run 45253619688 (all steps); hosted import record (all runs); server deploys on its own again.  
 **Next:** import new Premiers as TopElestrals posts them (Columbus Open when available); run the hosted check on a schedule to catch model drift; grow the question set from real player questions.
 
+### 2.11 Reader review: RAG app (final)
+**App:** [rag.xenoshin.com](https://rag.xenoshin.com) · **review:** [issue #2](https://github.com/pb392/is373-individual-record/issues/2) (reader: me, 2026-12-10) · **fix and retry:** [comment](https://github.com/pb392/is373-individual-record/issues/2#issuecomment-7592541373) · **corpus:** 2026-12-10.2, 9 sources · **status: observed hosted + CI**
+
+| | Question | Before the fix (2026-12-10, app `753f691`-era data) | After the fix (live) |
+|---|---|---|---|
+| Sources should answer | "Who won the most recent event" | Answered with the **November 21** Premier: wrong, since the December 5 Premier had happened and is public on play.elestrals.com | The **December 5, 2026** Premier, won by a Hades deck with Trifernal and Neandersloth, citing `S6-premier-2026-12-05#placement-p1` |
+| Sources can't answer (at the time) | "When is the next Discord Premier?" | "I don't have a source for that" (correct then: no schedule was imported) | "The next Premier (Discord Premier) is on December 19, 2026", citing `S7-upcoming-events#2` |
+| Sources can't answer (retry) | "Who won the January 23, 2027 Premier?" | Found while testing the fix: a date that wasn't imported fell back to the **latest winner**, a confident wrong answer | "I don't have a source for that in my imported data." |
+
+**The real issue:** the reader found the data was old. The app only knows imported sources, and nothing had imported the Dec 5 Premier.
+
+**Fix:**
+- [`818e8ec`](https://github.com/pb392/xenoshin-site/commit/818e8ec) imports **S6** (Dec 5 Premier: 70 players, the winning decklist from play.elestrals.com, no player names) and **S7** (the upcoming Premier schedule from the Events page, kept as text so a future event is never treated as a result). It also stops a named, un-imported date from falling back to another event's winner.
+- [`c9fab63`](https://github.com/pb392/xenoshin-site/commit/c9fab63) updates the tests.
+- On my first live retest, "next Discord Premier" still said "no source": the sources never said Premiers are played on Discord. [`dccb7c3`](https://github.com/pb392/xenoshin-site/commit/dccb7c3) adds that, and eval **F4** uses the reader's exact wording.
+
+**Retry:** the hosted evaluation ran the reader's questions (F1, F4) and the un-imported-date question (R5) against the live app; all pass. ☐ My own retry by hand is recorded under **Retry** in issue #2.
+
+**Evaluation:**
+- [Run 2026-12-10T1620Z](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1620Z/results.md): **20/21**. The one miss, R3 ("most recent tournament"), was a stale expected answer: the app correctly said Dec 5, but the test still expected Nov 21. The expectation was updated in [`4d9274d`](https://github.com/pb392/xenoshin-site/commit/4d9274d) and the check run again. [Run 1630Z](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1630Z/results.md): 18/21 (two HTTP 404s right after a redeploy, and F4 withheld for having no citation; all three were correct when I asked by hand minutes later). [**Run 1639Z**](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1639Z/results.md): **20/21**, with every reader question (F1–F4) and R5 passing. The miss was R1, withheld for having no citation: the same model variation seen on 11-23, and the safe failure, since the app says "no source" instead of giving a wrong answer. So one passing run is not a guarantee.
+- Every run is kept in the [run index](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/README.md).
+- Logic tests: 21 passed, 1 skipped (local and CI).
+
+**Links:** [app](https://rag.xenoshin.com) · [code](https://github.com/pb392/xenoshin-site/tree/main/rag) · [sources](https://rag.xenoshin.com/sources) · [import record](https://rag.xenoshin.com/import-record) · [evaluation questions](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/questions.json) · [case study](https://xenoshin.com/projects/elestrals-rag.html)
+
+**Changed:** imported S6 and S7; fixed the date fallback and the missing "Discord Premier" wording; added F1–F4; updated R3, R5 and the case study.  
+**Checked:** 2026-12-10: live answers above, hosted run(s) above, CI on every commit.  
+**Next:**
+- A scheduled job that checks play.elestrals.com every few hours for new Premiers, the schedule and the banlist, and publishes only when every check passes (opening an issue when one fails).
+- Card legality answers (banned / limited to 1 / semi-limited to 2) from the official banlist, dated, keeping past versions.
+
 ---
 
 ## Workshop notes (peer review)
@@ -344,3 +395,5 @@ Claude helped find candidate postings, draft concept explanations and structure 
 **Build (Review 2):** Claude wrote the app, portfolio, tests and deploy scripts in [pb392/xenoshin-site](https://github.com/pb392/xenoshin-site) and ran the checks listed in §1.6 and §2.9. I chose Gemini and xenoshin.com, created the repo, added the API key and ran the server setup myself, and supplied the meta notes and boss list. The hosted results above are actual runs, not AI claims.
 
 **Checked Release (Review 3):** Claude imported the new sources, wrote the keyboard/phone/link checks, the backup script and operations guide, and fixed the bugs those checks found. I got both written permissions and blurred the screenshots, supplied the archetype names and Hestia Spiders decklists, did the laptop and phone walkthrough, and ran the server commands that found and fixed the deploy problem. Every result in §1.7 and §2.10 links to an actual run.
+
+**Reader review (final):** I did the reader review and reported the old data. Claude imported the Dec 5 Premier and schedule from play.elestrals.com, fixed the bugs, ran the checks and drafted §1.8 and §2.11. ☐ I read both sections and confirmed them.
