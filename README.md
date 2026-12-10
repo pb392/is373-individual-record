@@ -361,7 +361,7 @@ All **planned**; no pass results claimed.
 - [`c9fab63`](https://github.com/pb392/xenoshin-site/commit/c9fab63) updates the tests.
 - On my first live retest, "next Discord Premier" still said "no source": the sources never said Premiers are played on Discord. [`dccb7c3`](https://github.com/pb392/xenoshin-site/commit/dccb7c3) adds that, and eval **F4** uses the reader's exact wording.
 
-**Retry:** the hosted evaluation ran the reader's questions (F1, F4) and the un-imported-date question (R5) against the live app; all pass. ☐ My own retry by hand is recorded under **Retry** in issue #2.
+**Retry:** the hosted evaluation ran the reader's questions (F1, F4) and the un-imported-date question (R5) against the live app; all pass. **My retry by hand (2026-12-10, [issue #2](https://github.com/pb392/is373-individual-record/issues/2)):** all questions came back correct, except one I added about a specific card, "Is Gorgon's Gaze legal for play?", which got "I don't know" because card legality (the banlist) isn't built into the app yet. It refused rather than guessing.
 
 **Evaluation:**
 - [Run 2026-12-10T1620Z](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1620Z/results.md): **20/21**. The one miss, R3 ("most recent tournament"), was a stale expected answer: the app correctly said Dec 5, but the test still expected Nov 21. The expectation was updated in [`4d9274d`](https://github.com/pb392/xenoshin-site/commit/4d9274d) and the check run again. [Run 1630Z](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1630Z/results.md): 18/21 (two HTTP 404s right after a redeploy, and F4 withheld for having no citation; all three were correct when I asked by hand minutes later). [**Run 1639Z**](https://github.com/pb392/xenoshin-site/blob/main/rag/eval/hosted/2026-12-10T1639Z/results.md): **20/21**, with every reader question (F1–F4) and R5 passing. The miss was R1, withheld for having no citation: the same model variation seen on 11-23, and the safe failure, since the app says "no source" instead of giving a wrong answer. So one passing run is not a guarantee.
@@ -373,6 +373,7 @@ All **planned**; no pass results claimed.
 **Changed:** imported S6 and S7; fixed the date fallback and the missing "Discord Premier" wording; added F1–F4; updated R3, R5 and the case study.  
 **Checked:** 2026-12-10: live answers above, hosted run(s) above, CI on every commit.  
 **Next:**
+- Card legality from the official banlist and card list (the retry question above).
 - A scheduled job that checks play.elestrals.com every few hours for new Premiers, the schedule and the banlist, and publishes only when every check passes (opening an issue when one fails).
 - Card legality answers (banned / limited to 1 / semi-limited to 2) from the official banlist, dated, keeping past versions.
 
